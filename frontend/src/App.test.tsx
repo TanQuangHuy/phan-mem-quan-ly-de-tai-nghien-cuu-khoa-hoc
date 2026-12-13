@@ -3,8 +3,10 @@ import { describe, expect, it } from 'vitest';
 import App from './App';
 
 describe('App', () => {
-  it('renders UTE NCKH title', () => {
+  it('renders the Vietnamese sign-in form', () => {
     render(<App />);
-    expect(screen.getByText(/Hệ thống Quản lý Đề tài/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Chào mừng trở lại/i })).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/Nhập tên đăng nhập/i)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/Nhập mật khẩu/i)).toBeInTheDocument();
   });
 });

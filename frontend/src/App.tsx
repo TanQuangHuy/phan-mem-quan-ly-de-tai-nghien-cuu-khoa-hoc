@@ -4,6 +4,7 @@ import viVN from 'antd/locale/vi_VN';
 import { BrowserRouter } from 'react-router-dom';
 import { AppRoutes } from './routes/AppRoutes';
 import { uteTheme } from './themes/theme';
+import './styles.css';
 
 const queryClient = new QueryClient({
   defaultOptions: {

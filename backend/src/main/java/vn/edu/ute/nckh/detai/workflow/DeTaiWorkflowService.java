@@ -69,6 +69,21 @@ public class DeTaiWorkflowService {
             case "return" -> d.setLyDoTraLai(String.valueOf(lyDo));
             case "list_fail", "select_fail" -> d.setLyDoLoai(String.valueOf(lyDo));
             case "contract_timeout" -> d.setLyDoLoai("Quá hạn ký hợp đồng");
+            case "list_pass" -> {
+                if (d.getThuyetMinh() == null || d.getThuyetMinh().isEmpty()) {
+                    Map<String, Object> bm24 = new LinkedHashMap<>();
+                    bm24.put("tieuDe", d.getTieuDe());
+                    bm24.put("linhVuc", d.getLinhVuc());
+                    bm24.put("loaiNghienCuu", d.getLoaiNghienCuu() == null ? null : d.getLoaiNghienCuu().name());
+                    bm24.put("thoiGianThucHien", d.getThoiGianThucHien());
+                    bm24.put("tinhCapThiet", d.getTinhCapThiet());
+                    bm24.put("mucTieu", d.getMucTieu());
+                    bm24.put("noiDungChinh", d.getNoiDungChinh());
+                    bm24.put("ketQuaDuKien", d.getKetQuaDuKien());
+                    bm24.put("hieuQuaDuKien", d.getHieuQuaDuKien());
+                    d.setThuyetMinh(bm24);
+                }
+            }
             default -> {
             }
         }

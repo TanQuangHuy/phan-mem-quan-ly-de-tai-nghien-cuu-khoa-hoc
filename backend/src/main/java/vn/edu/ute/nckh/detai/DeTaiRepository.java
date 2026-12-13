@@ -32,5 +32,7 @@ public interface DeTaiRepository extends JpaRepository<DeTai, Long>, JpaSpecific
     @Query("SELECT d.maDeTai FROM DeTai d WHERE d.maDeTai LIKE CONCAT(:prefix, '%') ORDER BY d.maDeTai DESC")
     List<String> findCodesByPrefixOrderByDesc(@Param("prefix") String prefix);
 
+    boolean existsByMaDeTai(String maDeTai);
+
     List<DeTai> findByTrangThai(TrangThaiDeTai trangThai);
 }

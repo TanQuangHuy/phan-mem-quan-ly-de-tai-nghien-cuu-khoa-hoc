@@ -27,12 +27,13 @@ Ký hiệu quyền: **A**=ADMIN, **Q**=QLKH, **K**=BCN_KHOA (khoa mình), **H**=
 | GET | /de-tai | theo phạm vi | `?id_dot&ma_khoa&trang_thai&q&id_chu_nhiem&nam` – Q: tất cả; K: khoa; C/T: của mình; H: được phân công |
 | POST | /de-tai | G(V)/C | Tạo `DRAFT` (BM.01) – thuộc 1 đợt đang mở |
 | GET | /de-tai/:id | theo phạm vi | Bao gồm `availableActions` |
-| PATCH | /de-tai/:id | C (DRAFT/IN_PROGRESS hạn chế) | Sửa BM.01/BM.24 |
+| PATCH | /de-tai/:id | C | Hiện hỗ trợ sửa BM.01 khi trạng thái `DRAFT`; BM.24 và cập nhật khi `IN_PROGRESS` thuộc vòng 3 |
 | GET/PUT | /de-tai/:id/thanh-vien | C | Danh sách, thay thế cả bộ (validate 1 CNĐT) |
 | GET/PUT | /de-tai/:id/kinh-phi | C | 10 khoản chi; server tính tổng, kiểm `tong=quy+khac` |
 | GET/PUT | /de-tai/:id/tien-do | C | |
 | GET/PUT | /de-tai/:id/san-pham | C | |
 | GET/PUT | /de-tai/:id/don-vi-phoi-hop | C | BM.02 |
+| GET/PUT | /de-tai/:id/thanh-vien · /thuyet-minh | C | Thành viên phải có đúng 1 CNĐT; dữ liệu BM.24 lưu JSON/bảng chuyên biệt |
 | **POST** | **/de-tai/:id/actions/:action** | theo `WORKFLOW.md` | Body `{ly_do?, ...payload}`; 409 nếu sai trạng thái/guard |
 | GET | /de-tai/:id/lich-su | theo phạm vi | Dòng thời gian từ `nhat_ky_he_thong` |
 | GET | /de-tai/:id/ho-so | theo phạm vi | Bộ hồ sơ + bộ bắt buộc còn thiếu |
@@ -82,7 +83,7 @@ Các `:action`: `submit, return, screen_ok, list_pass, list_fail, submit_proposa
 
 ## Tài liệu & xuất biểu mẫu
 | GET | /de-tai/:id/tai-lieu?ma_bieu_mau | theo phạm vi | |
-| POST | /de-tai/:id/tai-lieu | C, Q, K | multipart: `file`, `ma_bieu_mau`; tự tăng `phien_ban`, bản cũ → `SUPERSEDED` |
+| POST | /de-tai/:id/tai-lieu | C, Q, K | multipart: `file`, `ma_bieu_mau`; tối đa 20 MB, kiểm MIME Tika; tự tăng `phien_ban`, bản cũ → `SUPERSEDED` |
 | GET | /tai-lieu/:id/download | theo phạm vi | Ghi nhật ký tải |
 | PATCH | /tai-lieu/:id/duyet · /tu-choi | Q | |
 | GET | /export/:bm?id_de_tai=&id_hoi_dong= | theo biểu mẫu | `?format=docx|pdf` |

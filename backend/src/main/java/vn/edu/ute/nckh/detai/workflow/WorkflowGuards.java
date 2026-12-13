@@ -102,7 +102,11 @@ public class WorkflowGuards {
             }
             case "contract_timeout" -> {
                 HopDong hd = hopDongRepo.findByDeTai_IdDeTai(d.getIdDeTai()).orElse(null);
-                if (hd != null && hd.getHanKy() != null && !LocalDate.now().isAfter(hd.getHanKy())) {
+                if (hd == null) {
+                    errs.add("Chưa lập hợp đồng BM.22 nên chưa thể xác định hạn ký");
+                } else if (hd.getHanKy() == null) {
+                    errs.add("Hợp đồng BM.22 chưa có hạn ký");
+                } else if (!LocalDate.now().isAfter(hd.getHanKy())) {
                     errs.add("Chưa quá hạn ký hợp đồng");
                 }
             }

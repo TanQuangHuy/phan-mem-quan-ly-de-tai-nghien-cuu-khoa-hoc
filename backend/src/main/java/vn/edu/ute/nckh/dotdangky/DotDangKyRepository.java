@@ -8,10 +8,13 @@ import org.springframework.data.repository.query.Param;
 import vn.edu.ute.nckh.dotdangky.entity.DotDangKy;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public interface DotDangKyRepository extends JpaRepository<DotDangKy, Long>, JpaSpecificationExecutor<DotDangKy> {
 
     @Modifying
     @Query("UPDATE DotDangKy d SET d.trangThaiMo = false WHERE d.trangThaiMo = true AND d.ngayKetThuc < :today")
     int closeExpiredPeriods(@Param("today") LocalDate today);
+
+    List<DotDangKy> findByTrangThaiMoTrueAndNgayKetThucBefore(LocalDate today);
 }
